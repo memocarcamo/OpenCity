@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 · feature/editorial-map
+
+- Connected the homepage, map and building profiles. The homepage adds a San Salvador edition block with a static plan of the mapped buildings that links to `/map?building=<slug>` without loading MapLibre. Profiles offer "View on the map", and the map card opens the canonical profile.
+- Made map selections shareable. The `building` parameter is validated against published buildings with coordinates and drives the marker, card and list together across reloads and back/forward navigation. Unknown slugs show a notice and the full map.
+- Added a compact selection card (photo, place, verified facts, profile link), list thumbnails, a mobile Map/List switch that preserves filters and selection, and a clear-filters action for empty results. Desktop shows map and list together.
+- Fixed the MapLibre worker URL. The bundler left MapLibre's own lookup empty, so the page itself loaded as the worker and vector tiles could not be processed. The worker is now referenced explicitly and emitted as a static asset.
+- The map falls back to an operable list when WebGL is unavailable or the style or tiles fail. Attribution stays visible and the map requests no geolocation.
+- Unified card and profile hierarchy (place, name, verified facts) through `lib/presentation.ts`. Gave the hero photograph a larger plate with per-breakpoint crops, and the profile photograph a wide plate with visible credit and license.
+- Passed lint, TypeScript, 11 tests (8 database, 3 map-link) and the production build with Node.js 24. Browser checks ran against a local mock of the published catalog and a local stand-in map style, because the workspace could not reach Supabase or OpenFreeMap. Hosted tiles, the hosted catalog and the signed-in Passport journey still need a check on a preview deployment.
+
 ## 2026-12-10
 
 - Cloned the empty official repository and confirmed authenticated write access.

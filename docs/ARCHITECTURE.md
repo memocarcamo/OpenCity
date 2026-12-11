@@ -2,7 +2,7 @@
 
 ## Application
 
-Next.js App Router renders public material and metadata from Supabase. React client components handle filters, MapLibre, and Auth. Public reads use the publishable key under the anonymous database role with a one-minute cache. Passport queries run in the browser using the signed-in user’s session. OpenFreeMap supplies the Positron basemap, with OpenStreetMap attribution. The map has a list fallback.
+Next.js App Router renders public material and metadata from Supabase. React client components handle filters, MapLibre, and Auth. Public reads use the publishable key under the anonymous database role with a one-minute cache. Passport queries run in the browser using the signed-in user’s session. OpenFreeMap supplies the Positron basemap, with OpenStreetMap attribution. The map has a list fallback. The map selection lives in the URL (`/map?building=<slug>`), validated against published buildings with coordinates, and is updated with `history.replaceState` so selecting markers does not add history entries. MapLibre loads only on `/map`, after a WebGL check, with its worker URL set explicitly because the bundler rewrites MapLibre's own lookup. The homepage preview is a static SVG plan of verified coordinates.
 
 PostgreSQL stores countries, cities, buildings, sources, images, and saved records. PostGIS stores generated WGS84 points. Editorial text uses language-keyed JSON. The pilot represents style, architect, and typology as display fields. Normalize relationships when the catalog needs facets across multiple architects or styles per building.
 
